@@ -1,0 +1,419 @@
+@charset "UTF-8";
+.btn_top {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid #8c644c;
+  box-sizing: border-box;
+  border-radius: 20px;
+  position: fixed;
+  bottom: 50px;
+  right: 60px;
+  line-height: 36px;
+  text-align: center;
+  font-size: 22px;
+  color: #8c644c;
+  background-color: #feffed;
+  cursor: pointer;
+  font-family: "Gowun Dodum", sans-serif;
+  font-weight: bold;
+}
+
+/************************** 사용법 **************************/
+.how_use_wrap {
+  animation: up_down 4s infinite;
+  position: fixed;
+  top: 150px;
+  right: 50px;
+  z-index: 9;
+}
+
+@keyframes up_down {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+.how_use_box {
+  width: 130px;
+  height: 130px;
+  background-color: #8c644c;
+  border-radius: 65px;
+}
+
+.how_use_box p {
+  font-size: 24px;
+  text-align: center;
+  color: #feffed;
+  font-family: "Gowun Dodum", sans-serif;
+  padding-top: 4px;
+}
+
+.how_use_box .how_use_top {
+  padding-top: 28px;
+}
+
+.how_use_wrap button {
+  float: right;
+  color: #8c644c;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  border: none;
+  background-color: #ffc1cc;
+  text-align: center;
+  font-size: 18px;
+}
+
+.how_use_wrap button:hover {
+  cursor: pointer;
+}
+
+/************************** Top **************************/
+/************************** 실시간 채팅상담 **************************/
+#chat_chk {
+  position: fixed;
+  bottom: 120px;
+  right: 50px;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+}
+
+#chat_chk:focus-visible ~ .chat label span {
+  outline: 3px solid #8c644c;
+  outline-offset: 3px;
+}
+
+#chat_chk ~ .chat .chat_box {
+  display: none;
+}
+
+#chat_chk:checked ~ .chat .chat_box {
+  display: flex;
+}
+
+#chat_chk ~ .chat .open {
+  display: block;
+}
+
+#chat_chk ~ .chat .close {
+  display: none;
+}
+
+#chat_chk:checked ~ .chat .open {
+  display: none;
+}
+
+#chat_chk:checked ~ .chat .close {
+  display: block;
+}
+
+.chat label {
+  position: fixed;
+  bottom: 100px;
+  right: 55px;
+}
+
+.chat label:hover {
+  cursor: pointer;
+}
+
+.chat label span {
+  display: block;
+  width: 50px;
+  height: 50px;
+  border-radius: 25px;
+  border: 2px solid #8c644c;
+  box-sizing: border-box;
+  overflow: hidden;
+  font-size: 26px;
+  text-align: center;
+  line-height: 46px;
+  color: #8c644c;
+  background-color: #feffed;
+}
+
+.chat label span img {
+  display: block;
+  width: 100%;
+}
+
+.chat .chat_box {
+  width: 405px;
+  height: 440px;
+  max-height: calc(100vh - 130px);
+  background-color: white;
+  border: 1px solid #8c644c;
+  border-radius: 15px;
+  position: fixed;
+  bottom: 100px;
+  right: 120px;
+  z-index: 99999;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat .chat_box .brand {
+  width: 100%;
+  height: 100px;
+  flex: none;
+  border-radius: 15px 15px 0 0;
+  background-color: #feffed;
+  border-bottom: 1px solid #8c644c;
+  box-sizing: border-box;
+}
+
+.chat .chat_box .brand .logo_box {
+  width: 60px;
+  height: 60px;
+  border: 1px solid #8c644c;
+  box-sizing: border-box;
+  border-radius: 15px;
+  margin: 20px 0 0 20px;
+  float: left;
+}
+
+.chat .chat_box .brand .brand_intro {
+  width: 260px;
+  height: 60px;
+  margin: 20px 0 0 20px;
+  float: left;
+}
+
+.chat .chat_box .brand .brand_intro p {
+  color: #575757;
+  font-family: "Gowun Dodum", sans-serif;
+}
+
+.chat .chat_box .brand .brand_intro .brand_tit {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.chat .chat_box .chat_first {
+  display: none;
+}
+
+/************************** 채팅: 자동 응답 데모 **************************/
+.chat .chat_box .chat_log {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.chat .chat_box .msg {
+  max-width: 80%;
+  padding: 8px 14px;
+  font-family: "Gowun Dodum", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  border-radius: 15px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.chat .chat_box .msg.bot {
+  align-self: flex-start;
+  background-color: #fffdf0;
+  color: #575757;
+  border: 1px solid #d6b8a3;
+  border-top-left-radius: 4px;
+}
+
+.chat .chat_box .msg.user {
+  align-self: flex-end;
+  background-color: #8c644c;
+  color: #feffed;
+  border-top-right-radius: 4px;
+}
+
+.chat .chat_box .msg.typing {
+  color: #707070;
+}
+
+.chat .chat_box .msg a {
+  color: #8c644c;
+  text-decoration: underline;
+}
+
+.chat .chat_box .chat_quick {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 20px 10px;
+}
+
+.chat .chat_box .chat_quick button {
+  flex: none;
+  padding: 4px 12px;
+  border: 1px solid #8c644c;
+  border-radius: 15px;
+  background-color: white;
+  color: #8c644c;
+  font-family: "Gowun Dodum", sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chat .chat_box .chat_quick button:hover {
+  background-color: #8c644c;
+  color: #feffed;
+}
+
+.chat .chat_box .chat_txt_box {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 6px 0 14px;
+  border-top: 1px solid #8c644c;
+  background-color: #feffed;
+}
+
+.chat .chat_box .chat_txt_box .chat_txt {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  color: #8c644c;
+  font-family: "Gowun Dodum", sans-serif;
+  border: none;
+  outline: none;
+  background-color: transparent;
+}
+
+.chat .chat_box .chat_txt_box .chat_send {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background-color: #8c644c;
+  color: #feffed;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/************************** 떠 있는 버튼 쌓임 순서 **************************/
+.btn_top, .chat label, .how_use_wrap {
+  z-index: 60;
+}
+
+/************************** TOP: 맨 위에서는 숨김 (js에서 .show) **************************/
+.btn_top {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.btn_top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+  .btn_top {
+    width: 40px;
+    height: 40px;
+    bottom: 16px;
+    right: 16px;
+    line-height: 37px;
+    font-size: 22px;
+    border-width: 1.5px;
+  }
+  .chat label {
+    bottom: 64px;
+    right: 16px;
+  }
+  .chat label span {
+    width: 40px;
+    height: 40px;
+    border-width: 1.5px;
+    font-size: 20px;
+    line-height: 37px;
+  }
+  .chat label span img {
+    width: 100%;
+  }
+  .how_use_wrap {
+    top: auto;
+    bottom: 112px;
+    right: 16px;
+  }
+  .how_use_box {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .how_use_box p,
+  .how_use_box .how_use_top {
+    font-size: 11px;
+    padding-top: 0;
+    line-height: 1.2;
+  }
+  .how_use_box p:not(.how_use_top) {
+    display: none;
+  }
+  .how_use_wrap button {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    font-size: 10px;
+    line-height: 16px;
+    padding: 0;
+  }
+  .chat .chat_box {
+    width: auto;
+    height: min(440px, 100vh - 240px);
+    left: 16px;
+    right: 16px;
+    bottom: 112px;
+  }
+  body:has(#chat_chk:checked) .how_use_wrap {
+    display: none;
+  }
+  .chat .chat_box .brand {
+    height: 72px;
+  }
+  .chat .chat_box .brand .logo_box {
+    width: 44px;
+    height: 44px;
+    margin: 14px 0 0 16px;
+  }
+  .chat .chat_box .brand .logo_box img {
+    width: 100%;
+  }
+  .chat .chat_box .brand .brand_intro {
+    width: auto;
+    height: auto;
+    margin: 14px 0 0 12px;
+  }
+  .chat .chat_box .brand .brand_intro .brand_tit {
+    font-size: 18px;
+  }
+  .chat .chat_box .chat_log {
+    padding: 12px 14px;
+  }
+  .chat .chat_box .chat_quick {
+    padding: 0 14px 10px;
+  }
+}

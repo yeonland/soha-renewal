@@ -1,0 +1,67 @@
+@use 'variables' as *;
+
+* {margin: 0; padding: 0;}
+a {text-decoration: none; color: black;}
+
+.footer_outer {height: 310px; background-color: $text;}
+.footer_outer .footer {width: 1245px; height: 220px; margin: 0 auto; padding-top: 20px;}
+.footer_outer .footer p {font-size: 16px; color: $pink; font-family: "Gowun Dodum", sans-serif;}
+.footer_outer .footer .footer_section span, .footer_outer .footer .footer_brand span {color: $pink; font-family: "Gowun Dodum", sans-serif; font-size: 36px;}
+.footer_outer .footer .footer_logo .personal {margin-top: 10px; padding: 0 7px; border: 1px solid $pink; font-family: "Gowun Dodum", sans-serif; color: $pink; border-radius: 16px;}        
+.footer_outer .footer .footer_logo span a {color: $pink;}
+
+.footer_outer .footer .footer_logo .info {background-color: $pink;}
+.footer_outer .footer .footer_logo .info a {color: $text;}
+
+// 서브 페이지에는 style.scss의 .mr(거터 15px)이 없어서 푸터 칸이 15px씩 당겨졌음
+.footer_outer .footer .mr {margin-right: 15px;}
+.footer_outer .footer .footer_logo {width: 300px; height: 220px; float: left; padding-top: 10px; box-sizing: border-box;}
+.footer_outer .footer .footer_logo .logo {float: left; margin: 50px 20px 0 20px;}
+.footer_outer .footer .footer_logo .brand {float: left; margin: 50px 20px 0 20px;}
+.footer_outer .footer .footer_logo .brand .tit {font-size: 36px;}
+
+
+
+.footer_outer .footer .footer_section {width: 195px; height: 220px; float: left;}
+.footer_outer .footer .footer_section .call {font-size: 24px; font-style: italic; margin: 6px 0;}
+.footer_outer .footer .footer_brand {width: 405px; height: 220px; float: left; margin-left: 105px;}
+.footer_outer .footer .footer_brand a {color: $pink; text-decoration: underline;}
+.footer_outer .footer .footer_brand a:hover {color: $cream;}
+
+/* .footer_outer .footer div {} */
+.footer_outer .footer .copy {text-align: center; line-height: 60px;}
+/* responsive */
+@media (max-width: $bp-xl) {
+    .footer_outer {height: auto; padding-bottom: 20px;}
+    .footer_outer .footer {
+        width: calc(100% - 48px); height: auto;
+        display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px 24px;
+    }
+    .footer_outer .footer .mr {margin-right: 0;}
+    .footer_outer .footer .footer_section,
+    .footer_outer .footer .footer_brand {height: auto; margin-left: 0;}
+    .footer_outer .footer .copy {width: 100%;}
+}
+
+// 4칸(300 + 195 + 405 + 195px)이 한 줄에 안 들어가는 폭부터는 들쭉날쭉하게 꺾이던 것을 2칸 그리드로 정렬
+@media (max-width: 1220px) {
+    .footer_outer .footer {
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 40px;
+    }
+    .footer_outer .footer .footer_logo {height: auto;}
+    .footer_outer .footer .footer_section,
+    .footer_outer .footer .footer_brand {width: auto; height: auto;}
+    .footer_outer .footer .copy {grid-column: 1 / -1;}
+}
+
+@media (max-width: $bp-sm) {
+    .footer_outer .footer {width: calc(100% - 32px); display: flex; flex-direction: column;}
+    // 300px보다 넓어지면 아래 float 로고가 첫 줄로 올라와 버튼을 밀어내서 PC 너비 유지
+    .footer_outer .footer .footer_logo {max-width: 100%; height: auto;}
+    .footer_outer .footer .footer_logo .logo,
+    .footer_outer .footer .footer_logo .brand {margin: 30px 20px 0 0;}
+    .footer_outer .footer .footer_brand {width: auto;}
+    .footer_outer .footer .footer_section span,
+    .footer_outer .footer .footer_brand span {font-size: 28px;}
+    .footer_outer .footer .copy {line-height: 1.5;}
+}

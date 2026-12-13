@@ -1,0 +1,158 @@
+@use 'variables' as *;
+
+* {margin: 0; padding: 0;}
+.wrap {width: 1245px; margin: 0 auto;}
+
+.header_outer .header .gnb .bar {
+    border-bottom: 1px solid $brown; box-sizing: border-box;
+}
+
+/*************************** sort ***************************/
+.sort {width: 615px; margin: 50px auto;}
+.sort p {font-family: "Gowun Dodum", sans-serif; color: $text;}
+.sort p:first-child {font-size: 36px; padding-bottom: 20px;}
+.sort p:last-child {font-size: 24px;}
+
+/*************************** sub_menu ***************************/
+.sub_menu {
+    width: 615px; height: 30px; margin: 0 auto;
+    position: sticky; top: 85px; z-index: 50;
+}
+.sub_menu div {
+    width: 90px; height: 30px; float: left; line-height: 30px; text-align: center;
+    margin-right: 15px; box-sizing: border-box; border-radius: 20px;
+    border: 1px solid $brown; color: $brown;
+    font-family: "Gowun Dodum", sans-serif;
+}
+.sub_menu div:last-child {margin-right: 0;}
+.sub_menu div a {color: $brown;}
+
+/*************************** nav ***************************/
+.nav {margin: 20px auto; height: 40px;}
+.nav div {float: left;}
+.nav div span {
+    margin: 0 5px;
+    color: $brown; font-family: "Gowun Dodum", sans-serif; font-size: 24px;
+}
+.nav div span a {color: $brown;}
+.nav .align {width: 350px; height: 30px; float: right;}
+.nav .align div {
+    padding: 6px;
+    font-family: "Gowun Dodum", sans-serif; color: $brown;
+}
+.nav .align div a {color: $text;}
+.nav .align .align_chk {color: $brown;}
+
+/*************************** product ***************************/
+.product {overflow: hidden;}
+// 페이지네이션이 다른 페이지 카드를 hidden으로 숨김 (모바일의 display: flex에 덮이지 않게)
+.product .product_box[hidden] {display: none;}
+.product .product_box {
+    width: 300px; height: 390px;
+    margin-right: 15px; margin-bottom: 30px;
+    float: left;
+}
+.product .product_box:nth-child(4n) {margin-right: 0;}
+.product .product_box .product_img_box .product_img {
+    width: 300px; height: 300px;
+    border: 1px solid $gray; box-sizing: border-box;
+}
+.product .product_box .product_img img {width: 298px;}
+.product .product_box .product_txt {
+    height: 90px; padding-top: 5px;
+    border: 1px solid $gray; box-sizing: border-box; border-top: none;
+    font-family: "Gowun Dodum", sans-serif;
+}
+.product .product_box .product_txt .mt {margin-top: 10px;}
+.product .product_box .product_txt .icon {text-align: center;}
+.product .product_box .product_txt .icon .sale {
+    border-radius: 16px; padding: 0 5px;
+    margin-right: 5px;
+    background-color: $pink; color: $brown-dark;
+}
+.product .product_box .product_txt .icon .new {
+    border-radius: 16px;
+    padding: 0 6px;
+    background-color: $brown; color: $cream;
+}
+.product .product_box .product_txt .icon .best {
+    border-radius: 16px; padding: 0 5px;
+    background-color: $cream; color: $brown;
+    border: 1px solid $brown;
+}
+.product .product_box .product_txt .product_name {
+    text-align: center; font-size: 24px; color: $text;
+}
+.product .product_box .product_txt .product_price {
+    color: $brown; text-align: center;
+}
+.product .product_box .product_txt .product_price del {color: $text-light; padding-right: 5px;}
+.product .product_box .product_txt .product_price span {
+    color: $text-light; text-decoration: line-through; margin-right: 5px;
+}
+
+/*************************** pagenation ***************************/
+.page {
+    width: 615px;
+    margin: 50px auto; text-align: center;
+}
+.page .page_nation {margin: 0 auto;}
+.page .page_nation li {display: inline-block; color: $brown; font-family: "Gowun Dodum", sans-serif; font-size: 24px; height: 40px; line-height: 40px;}
+.page .page_nation li a:hover {color: $text;}
+.page .page_nation .txt,
+.page .page_nation .arrow {margin: 0 6px;}
+.page .page_nation li a {color: $brown;}
+.page .page_nation .num {
+    width: 40px; 
+    border: 1px solid $brown; box-sizing: border-box;
+    border-radius: 20px;
+    text-align: center; margin: 0 8px;
+}
+.page .page_nation .ect {padding: 0; margin: 0;}
+.page .page_nation .num01 {background-color: $cream;}
+/* responsive */
+@media (max-width: $bp-xl) {
+    .wrap {width: calc(100% - 48px);}
+    section.product {
+        height: auto;
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 15px;
+    }
+    .product .product_box {width: auto; height: auto; margin: 0;}
+    .product .product_box .product_img_box .product_img {width: auto; height: auto; aspect-ratio: 1;}
+    .product .product_box .product_img img {width: 100%;}
+    .product .product_box .product_txt {height: auto; min-height: 90px; padding-bottom: 8px;}
+}
+
+@media (max-width: $bp-lg) {
+    section.product {grid-template-columns: repeat(3, minmax(0, 1fr));}
+}
+
+@media (max-width: $bp-md) {
+    .sort, .page {width: auto;}
+    .sort {margin: 40px auto 30px; text-align: center;}
+    .sort p:first-child {font-size: 28px;}
+    .sort p:last-child {font-size: 18px;}
+    // 카테고리 탭은 한 줄 가로 스크롤
+    .sub_menu {
+        width: auto; height: auto; top: 0;
+        display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none;
+        background-color: white; padding: 6px 0;
+    }
+    .sub_menu div {flex: none; float: none; margin-right: 0;}
+    .nav {height: auto; overflow: hidden;}
+    .nav div span {font-size: 18px;}
+    .nav .align {width: auto; height: auto; float: none; clear: both; padding-top: 8px;}
+    section.product {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px;}
+    .product .product_box .product_txt .product_name {font-size: 18px;}
+    .page {text-align: center;}
+    .page .page_nation li {font-size: 18px;}
+    .page .page_nation .num {width: 32px; margin: 0 3px;}
+    // 같은 줄 카드 높이를 맞추고 글자 영역을 줄여 사진이 먼저 보이게
+    .product .product_box {display: flex; flex-direction: column;}
+    .product .product_box .product_txt {flex: 1; min-height: 0; padding: 8px 6px;}
+}
+
+@media (max-width: $bp-sm) {
+    .wrap {width: calc(100% - 32px);}
+    .product .product_box .product_txt .product_name {font-size: 16px;}
+}

@@ -1,0 +1,95 @@
+@use 'variables' as *;
+
+* {margin: 0; padding: 0;}
+.sub_title {
+    font-family: "Gowun Dodum", sans-serif; font-size: 36px;
+    color: $brown;
+    height: 40px; margin: 40px 0;
+    text-align: center; line-height: 40px;
+}
+
+.header_outer .header .gnb > span:nth-child(3) a {
+    border-bottom: 1px solid $brown; box-sizing: border-box;
+}
+
+.info {font-family: "Gowun Dodum", sans-serif; line-height: 30px; color: $text; text-align: center; }
+
+/*************************** 이달의 솔직 후기 **************************/
+.mr {margin-right: 15px;}
+.review {width: 1245px; height: 890px; margin: 0 auto;}
+.review .review_box {width: 300px; float: left;}
+.review .review_box .review_img {
+    height: 300px;
+    border: 1px solid $gray; box-sizing: border-box;
+}
+.review .review_box .review_img img{width: 298px;}
+.review .review_box .review_txt {
+    height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-family: "Gowun Dodum", sans-serif; line-height: 40px; padding-left: 5px;
+    border: 1px solid $gray; box-sizing: border-box;
+    border-top: none; border-bottom: none;
+    
+}
+.review .review_box .review_txt a {color: $text;}
+.review .review_box .review_page {
+    height: 80px;
+    border: 1px solid $gray; box-sizing: border-box;
+}
+.review .review_box .review_page div {
+    margin: 15px; float: left;
+}
+.review .review_box .review_page div {font-family: "Gowun Dodum", sans-serif;}
+.review .review_box .review_page .review_tit {
+    padding-top: 8px;
+    font-family: "Gowun Dodum", sans-serif; font-size: 24px; color: $text;
+}
+.review .review_box .review_page .review_sub {
+    font-family: "Gowun Dodum", sans-serif; color: $text;
+}
+
+/* responsive */
+@media (max-width: $bp-xl) {
+    .review {
+        width: calc(100% - 48px); height: auto; margin-bottom: 80px;
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 15px;
+    }
+    .review .mr {margin-right: 0;}
+    .review .review_box {width: auto;}
+    .review .review_box .review_img {height: auto; aspect-ratio: 1;}
+    // 세로로 긴 사진도 정사각형 칸에 맞춰 잘라 카드 높이를 맞춤
+    .review .review_box .review_img {overflow: hidden;}
+    .review .review_box .review_img img {width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;}
+    .review .review_box .review_page {height: auto; overflow: hidden;}
+
+    // 메인 후기 카드와 같은 정렬: 썸네일 | 상품명 · 리뷰 수 2칸
+    .review .review_box {display: flex; flex-direction: column;}
+    .review .review_box .review_page {flex: 1;}
+    .review .review_box .review_page a {
+        display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 8px;
+        align-items: center; padding: 10px 8px;
+    }
+    .review .review_box .review_page div {float: none; grid-row: span 2; margin: 0;}
+    .review .review_box .review_page div img {width: 100%; height: auto;}
+    .review .review_box .review_page .review_tit {
+        padding-top: 0; font-size: 18px;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .review .review_box .review_page .review_sub {font-size: 13px;}
+}
+
+@media (max-width: $bp-md) {
+    .review {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px;}
+    .info {padding: 0 16px;}
+    .review .review_box .review_page .review_tit {font-size: 16px;}
+    // 정사각형이면 2×2 카드가 너무 길어져 4:3으로
+    .review .review_box .review_img,
+    .review .review_box .review_img img {aspect-ratio: 4 / 3;}
+}
+
+@media (max-width: $bp-sm) {
+    .review {width: calc(100% - 32px);}
+    .sub_title {font-size: 28px;}
+    .review .review_box .review_page a {grid-template-columns: 32px minmax(0, 1fr); column-gap: 6px;}
+    .review .review_box .review_page .review_tit {font-size: 14px;}
+    .review .review_box .review_page .review_sub {font-size: 12px;}
+}
